@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Nepoties – FINAL FIXED ANIMATION</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+
+body { 
+  margin:0; 
+  background:#e8f6ff; 
+  overflow:hidden; 
+  font-family:Verdana;
+}
+
+/* CROSSBAR */
+.cross {
+  position:fixed;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  width:360px;
+  height:12px;
+  background:#1f2f4f;
+  border-radius:4px;
+  z-index:20;
+}
+
+/* STRINGS */
+.string {
+  position:fixed;
+  width:2px;
+  background:#2f3f6f;
+  top:32px;
+  height:200px;
+  z-index:10;
+}
+
+/* FIGURE WRAP */
+.figwrap {
+  position:fixed;
+  top:188px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:120px;
+  z-index:5;
+}
+
+/* FIGURE BASE */
+.f {
+  width:40px;
+  height:140px;
+  position:relative;
+  transform-origin:top center;
+}
+
+/* HEAD */
+.f::before {
+  content:"";
+  position:absolute;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:#6d8fbf;
+  top:0;
+  left:5px;
+}
+
+/* BODY */
+.f::after {
+  content:"";
+  position:absolute;
+  width:22px;
+  height:70px;
+  background:#6d8fbf;
+  border-radius:10px;
+  top:30px;
+  left:9px;
+}
+
+/* ARMS */
+.arm {
+  position:absolute;
+  width:10px;
+  height:40px;
+  background:#6d8fbf;
+  top:32px;
+  border-radius:6px;
+  transform-origin:top center;
+}
+
+.leftarm { left:0; }
+.rightarm { right:0; }
+
+/* LEGS */
+.leg {
+  position:absolute;
+  width:12px;
+  height:50px;
+  background:#6d8fbf;
+  top:92px;
+  border-radius:6px;
+  transform-origin:top center;
+}
+
+.l1 { left:6px; }
+.l2 { left:22px; }
+
+/* ========================================================= */
+/* REAL SHIRT (FULL TORSO, READABLE)                         */
+/* ========================================================= */
+.f2 .shirt {
+  position:absolute;
+  top:34px;
+  left:-6px;
+  width:52px;
+  height:50px;
+  background:white;
+  border:2px solid #1f2f4f;
+  border-radius:6px;
+  font-size:9px;
+  font-weight:bold;
+  color:#1f2f4f;
+  text-align:center;
+  line-height:14px;
+  padding-top:6px;
+  z-index:10;
+  pointer-events:none;
+}
+
+/* ========================================================= */
+/* FLAG IN LEFT FIGURE'S HAND                                */
+/* ========================================================= */
+.f1 .flagpole {
+  position:absolute;
+  top:60px;
+  left:32px;
+  width:3px;
+  height:40px;
+  background:#1f2f4f;
+  border-radius:2px;
+  z-index:4;
+}
+
+.f1 .flag {
+  position:absolute;
+  top:60px;
+  left:35px;
+  width:60px;
+  height:26px;
+  background:white;
+  color:#1f2f4f;
+  font-size:10px;
+  font-weight:bold;
+  text-align:center;
+  padding-top:5px;
+  border-radius:3px;
+  border:2px solid #1f2f4f;
+  transform-origin:left center;
+  z-index:4;
+}
+
+/* ========================================================= */
+/* MOTION SEQUENCE — REAL SNAP DROP                          */
+/* ========================================================= */
+
+.f1, .f2, .f3 {
+  animation:pend 18s infinite linear;
+}
+
+/* STRONG SWING */
+@keyframes pend {
+  0%,10% { transform:rotate(0deg); }
+  20% { transform:rotate(22deg); }
+  30% { transform:rotate(-22deg); }
+  40% { transform:rotate(12deg); }
+  50% { transform:rotate(-12deg); }
+  60% { transform:rotate(6deg); }
+  70% { transform:rotate(-4deg); }
+  100% { transform:rotate(0deg); }
+}
+
+/* COLLISION */
+.f1, .f3 {
+  animation:
+    pend 18s infinite linear,
+    collide 18s infinite linear;
+}
+
+@keyframes collide {
+  24% { transform:translateX(0); }
+  26% { transform:translateX(40px); }
+  28% { transform:translateX(-30px); }
+  30% { transform:translateX(14px); }
+  32% { transform:translateX(0); }
+}
+
+/* REAL DROP — NO EASING, NO FLOAT, INSTANT ACCELERATION */
+.f1 {
+  animation:
+    pend 18s infinite linear,
+    collide 18s infinite linear,
+    fallL 18s infinite linear;
+}
+
+.f3 {
+  animation:
+    pend 18s infinite linear,
+    collide 18s infinite linear,
+    fallR 18s infinite linear;
+}
+
+@keyframes fallL {
+  34% { transform:translateY(0); }
+  35% { transform:translateY(340px); }
+  50% { transform:translateY(340px); }
+}
+
+@keyframes fallR {
+  34% { transform:translateY(0); }
+  35% { transform:translateY(340px); }
+  50% { transform:translateY(340px); }
+}
+
+/* SNAP BACK */
+.f1, .f3 {
+  animation:
+    pend 18s infinite linear,
+    collide 18s infinite linear,
+    fallL 18s infinite linear,
+    climb 18s infinite linear;
+}
+
+@keyframes climb {
+  50% { transform:translateY(340px); }
+  58% { transform:translateY(-60px) rotate(-26deg); }
+  64% { transform:translateY(30px) rotate(20deg); }
+  70% { transform:translateY(-14px) rotate(-14deg); }
+  76% { transform:translateY(8px) rotate(10deg); }
+  82% { transform:translateY(-4px) rotate(-6deg); }
+  100% { transform:translateY(0) rotate(0deg); }
+}
+
+/* VIDEO */
+.main {
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:900px;
+  max-width:90%;
+  aspect-ratio:16/9;
+  background:#000;
+  border-radius:14px;
+  overflow:hidden;
+  z-index:2;
+}
+
+</style>
+</head>
+<body>
+
+<div class="cross"></div>
+
+<div class="string" style="left:calc(50% - 160px);"></div>
+<div class="string" style="left:50%;"></div>
+<div class="string" style="left:calc(50% + 160px);"></div>
+
+<div class="figwrap">
+
+  <div class="f f1">
+    <div class="arm leftarm"></div>
+    <div class="arm rightarm"></div>
+    <div class="leg l1"></div>
+    <div class="leg l2"></div>
+    <div class="flagpole"></div>
+    <div class="flag">Waymore</div>
+  </div>
+
+  <div class="f f2">
+    <div class="shirt">Will Waymore<br>4 Mayor</div>
+    <div class="arm leftarm"></div>
+    <div class="arm rightarm"></div>
+    <div class="leg l1"></div>
+    <div class="leg l2"></div>
+  </div>
+
+  <div class="f f3">
+    <div class="arm leftarm"></div>
+    <div class="arm rightarm"></div>
+    <div class="leg l1"></div>
+    <div class="leg l2"></div>
+  </div>
+
+</div>
+
+<div class="main">
+  <video 
+    src="https://drive.google.com/uc?export=download&id=1iSX17wHwoMqYTLjKpR7_EHfys5EouCU0"
+    autoplay 
+    loop 
+    muted 
+    playsinline 
+    style="width:100%; height:100%; object-fit:cover; border:0;">
+  </video>
+</div>
+
+</body>
+</html>
